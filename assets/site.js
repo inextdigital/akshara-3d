@@ -1,0 +1,6 @@
+const CONFIG={phone:'',whatsapp:'',location:'Hyderabad, Telangana',brand:'Akshara Interiors'};
+const phone=CONFIG.phone.replace(/\D/g,'');const wa=CONFIG.whatsapp.replace(/\D/g,'');
+function contactAction(kind,message='Hello Akshara Interiors, I would like to enquire about interior design services.') {const number=kind==='wa'?wa:phone;if(!number){alert('Contact number is being configured. Please add your verified business number in assets/site.js.');return;}window.open(kind==='wa'?`https://wa.me/${number}?text=${encodeURIComponent(message)}`:`tel:+${number}`,kind==='wa'?'_blank':'_self','noopener');}
+document.querySelectorAll('[data-contact]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();contactAction(el.dataset.contact)}));
+const menu=document.querySelector('.menu-toggle');menu?.addEventListener('click',()=>{const nav=document.querySelector('nav');const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+const form=document.querySelector('#enquiry-form');form?.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const msg=`Hello Akshara Interiors, I would like a consultation.\nName: ${d.get('name')}\nPhone: ${d.get('phone')}\nProperty: ${d.get('property')}\nRequirement: ${d.get('message')}`;contactAction('wa',msg)});
