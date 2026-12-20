@@ -1,4 +1,4 @@
-const CONFIG={phone:'',whatsapp:'',location:'Hyderabad, Telangana',brand:'Akshara Interiors'};
+const CONFIG={phone:'+919573694695',whatsapp:'919493694695',location:'Hyderabad, Telangana',brand:'Akshara Interiors'};
 const phone=CONFIG.phone.replace(/\D/g,'');const wa=CONFIG.whatsapp.replace(/\D/g,'');
 function contactAction(kind,message='Hello Akshara Interiors, I would like to enquire about interior design services.') {const number=kind==='wa'?wa:phone;if(!number){alert('Contact number is being configured. Please add your verified business number in assets/site.js.');return;}window.open(kind==='wa'?`https://wa.me/${number}?text=${encodeURIComponent(message)}`:`tel:+${number}`,kind==='wa'?'_blank':'_self','noopener');}
 document.querySelectorAll('[data-contact]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();contactAction(el.dataset.contact)}));
